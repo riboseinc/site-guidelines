@@ -126,7 +126,7 @@ hub rows are **network-only**.
 | --- | --- | --- |
 | `spoke.yaml` present with `id`, `name`, `base`, `contentDir`, `outDir` (+ `siteId` where the registry id differs) | MUST | repo |
 | `npm run build` emits `dist/news-data/newsml.xml` and validates it (`validateOutput`), failing the build on error | MUST | CI log |
-| GUID convention `urn:ribose:news:YYYY-MM-DD:<spoke>:<slug>` | MUST | inspect XML |
+| GUID convention `urn:<publisher>:news:YYYY-MM-DD:<spoke>:<slug>` (`urn:ribose:news:` for network sites; own `guidPrefix` for the others) | MUST | inspect XML |
 | Canonical link in item points at the site's own post URL | MUST | inspect XML |
 | Feed includes every non-draft post; no drafts | MUST | index vs posts |
 | Registered in `riboseinc/wire/registries/sites.yaml` with id/name/url/newsml | MUST | registry diff |
