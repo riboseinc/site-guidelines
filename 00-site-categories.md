@@ -8,8 +8,8 @@ Not every site we build is a **Ribose network site**. This document defines the 
 | --- | --- | --- | --- |
 | **Network** | A Ribose open-source project or product. The default for sites the owner names as Ribose projects. | rnpgp.org, metanorma.org, lutaml.org, eikogram.org, selagraph.org, moxml.org, limnium.org, semalume.org, arrolio.org, unidpp.org | **Yes** — Technologies directory, news import, origin chip |
 | **Affiliated but secret** | Ribose is involved, but the affiliation is not public. | sinocrypt.org | **Never.** No listing, no link, no shared identifier, no "Ribose" on the site |
-| **Affiliated by customer** | Built and maintained for a customer; the customer owns the public identity. | oimlsmart.org (OIML SMART) | **No.** The customer's site is not a Ribose product |
-| **Affiliated by SDO, as community** | A standards-body or community project Ribose contributes to; the SDO/community owns the identity. | signatif.org (CalConnect), unitsml.org (community standard) | **No.** Community/SDO project, not a Ribose product |
+| **Affiliated by customer** | Built and maintained for a customer; the customer owns the public identity. | oimlsmart.org (OIML SMART — belongs to OIML, the International Organization of Legal Metrology) | **No.** The customer's site is not a Ribose product |
+| **Affiliated by SDO, as community** | A standards-body or community project Ribose contributes to; the SDO/community owns the identity. | signatif.org (CalConnect), unitsml.org (CalConnect) — both belong to CalConnect | **No.** Community/SDO project, not a Ribose product |
 
 When a site's category is unclear, it is **not** network. Ask the owner; do not infer membership from a shared stack, a shared org member, or a Ribose-built site.
 
@@ -80,7 +80,7 @@ Categories change only by owner decision. A change from any non-network category
 
 - **Network** — the 44 feed sites plus primmel, conormis, edoxen, ribose.com (54 portfolio suites in total, including unidpp pending confirmation).
 - **Affiliated but secret** — sinocrypt.org.
-- **Affiliated by customer** — oimlsmart.org (OIML SMART).
-- **Affiliated by SDO, as community** — signatif.org (CalConnect), unitsml.org.
+- **Affiliated by customer** — oimlsmart.org (OIML SMART; belongs to OIML).
+- **Affiliated by SDO, as community** — signatif.org and unitsml.org (both CalConnect).
 
 Open question for the owner: unidpp.org (ISO/IEC JTC 5 Digital Product Passport) is currently treated as **Network** because it was not reclassified; confirm or move it.
