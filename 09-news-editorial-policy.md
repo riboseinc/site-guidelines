@@ -48,7 +48,7 @@ Patch and minor releases are changelog entries. When a burst of releases adds up
 - State limits and status honestly. Early is early; roadmap is roadmap.
 - No feed plumbing, no hub mechanics, no ingestion talk in prose.
 - No placeholders, "coming soon" sections, TODOs, lorem ipsum, or empty sections.
-- Every link resolves; every canonical URL is the final URL (no redirect stubs); every image has alt text.
+- Every link resolves; every canonical URL is the final URL (no redirect stubs) — for Astro's directory pages that means the trailing slash (`/blog/<date>-<slug>/`), set explicitly in the emitter because `newsmlg2` derives the canonical without one; every image has alt text.
 
 ## URL and history rules
 
@@ -71,6 +71,8 @@ Every site runs `news-quality-check` in CI (a `WARNING` first, blocking once a s
 | Feed hygiene | Feed lists every non-draft post, no withdrawn items, guids stable, dates ISO 8601 |
 
 Output is a per-post report (site, date, title, flags) so an editor can act on it; it does not rewrite content.
+
+**Implementation.** The network-wide report is `scripts/news-quality-check.mjs` in `riboseinc/www.ribose.com` (`npm run audit:news-quality`; helpers in `scripts/news-quality.mjs`, unit-tested). It reads every feed in the wire registry, fetches each canonical page, and prints the report; the weekly `news quality` workflow runs it advisory (`--no-fail`) and uploads the report. A site being cleaned up copies the helpers into its own CI and drops `--no-fail` once its report is clean.
 
 ## Cleaning up an existing news index
 
