@@ -187,13 +187,28 @@ name + mark story, model, people, licence, status, links.
 
 ## Legal and attribution strings
 
-Use these exact phrases where the conformance checker looks for them (the
-phrases are also good copy in their own right):
+Per the site's category ([00](00-site-categories.md)). For **network** sites
+use these exact phrases, which the conformance checker looks for (they are also
+good copy in their own right):
 
 - `An open source project of Ribose` (linked to <https://www.ribose.com>)
 - `© {year} Ribose` (or `Copyright © {year} Ribose Group Inc. All rights
   reserved.`)
 - `CC BY 4.0` (linked to <https://creativecommons.org/licenses/by/4.0/>)
+
+For **customer** sites, substitute the customer's name and copyright; for
+**SDO / community** sites, the project's; for **secret** sites, the site's own
+identity with no reference to Ribose anywhere (footer, About, privacy, terms,
+repository metadata or feeds). The voice and structure rules in this document
+are otherwise identical for every category.
+
+## Newsworthiness
+
+The launch announcement rules above are one instance of the general editorial
+policy: every post must be a newsworthy feature article — categories, length
+floors, title rules, release-train digests, URL preservation and the CI quality
+gate are defined in [09-news-editorial-policy.md](09-news-editorial-policy.md).
+That policy applies to every category on its own news index.
 
 ## Language scope
 

@@ -1,10 +1,16 @@
 # 03 — Design system and accessibility
 
-Every Ribose product keeps its **own visual identity** — a palette, a
-typographic voice, a mark — while sharing a **common structural system**:
+Every site keeps its **own visual identity** — a palette, a typographic voice,
+a mark — while sharing a **common structural system**:
 theme toggle, mobile navigation, footer chrome, content rhythm, accessible
 patterns. The network should feel like one family of instruments, not one
 template photocopied twelve times.
+
+Behaviour — navigation, reading, search, interaction, states, mobile and
+dark-mode UX — is specified in [10-ux-guidelines.md](10-ux-guidelines.md);
+this document sets the visual and accessibility system. Brand identity follows
+the site's category ([00](00-site-categories.md)): customer and SDO/community
+sites wear their owner's brand; a secret site never wears Ribose's.
 
 The exemplars show the range: `rnpgp.org` is deep-navy and Thunderbird-blue,
 `metanorma.org` is a light/lighthouse system with its own token set; both
