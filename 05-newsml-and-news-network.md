@@ -37,8 +37,12 @@ time (no server):
 - **Item** (`articles/<date>-<slug>/newsml.xml`) — the full envelope plus the
   content set: headline, slugline/description, byline, dateline, subjects,
   `contentSet` with the body XHTML and the renditions (`body.adoc`, media).
-- **GUID** — `urn:ribose:news:YYYY-MM-DD:<spoke>:<slug>`, globally unique,
-  date-full, stable across corrections.
+- **GUID** — `urn:<publisher>:news:YYYY-MM-DD:<spoke>:<slug>`, globally
+  unique, date-full, stable across corrections. Network sites use the
+  publisher prefix `ribose` (`urn:ribose:news:…`). A non-network site uses
+  its own publisher prefix (`guidPrefix` in `spoke.yaml`: `urn:calconnect:news:`
+  for the CalConnect projects, `urn:sinocrypt:news:` for sinocrypt) — the
+  secret category in particular must never carry a Ribose identifier.
 - **Canonical URL** — the spoke's own article page (`/blog/YYYY-MM-DD-slug/`
   or `/news/YYYY-MM-DD-slug/`), carried in the item as
   `itemMeta/link @rel="canonical"`. The hub republishes with the canonical
@@ -113,12 +117,15 @@ Either way:
   base: https://www.example.org
   contentDir: src/pages/blog  # where the posts live
   outDir: dist/news-data
+  guidPrefix: urn:ribose:news:  # publisher namespace; non-network sites use their own
   ```
 
   `id` names the spoke in the feed; **`siteId`** (or `hubSiteId`) is the wire
   registry `id` used in the notify-hub payload (the hub's dispatch guard
-  rejects unknown ids). If the registry id equals `id`, `siteId` may be
-  omitted.
+  rejects unknown ids; network category only — non-network sites omit it).
+  If the registry id equals `id`, `siteId` may be omitted. **`guidPrefix`**
+  is the publisher's GUID namespace (`urn:ribose:news:` by default; every
+  non-network site sets its own, see [00](00-site-categories.md)).
 
 - **Feed validation in the build**: `validateOutput(outDir)` is called after
   emission and non-zero errors fail `npm run build`. The CI must fail rather
