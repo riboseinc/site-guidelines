@@ -18,10 +18,23 @@ on ribose.com fails this checklist.
 
 ## A. Machine-enforced baseline (16 checks)
 
-The 16 checks encode the network wording (Ribose attribution and copyright).
-For non-network sites the same routes and chrome are checked with the owner's
-wording substituted (run the checker with the attribution checks reviewed
-manually, or extend it with the category's strings).
+The 16 checks encode the network wording (Ribose attribution and copyright)
+by default. For non-network sites the same routes and chrome are checked with
+the owner's wording: pass the publisher to the checker and the gate stays
+hard —
+
+```sh
+# signatif.org / unitsml.org — CalConnect projects
+node scripts/site-conformance-check.mjs --owner CalConnect \
+  --owner-url https://www.calconnect.org --attribution "A CalConnect standard"
+# sinocrypt.org — its own publisher, no external publisher link
+node scripts/site-conformance-check.mjs --owner SinoCrypt
+```
+
+With a non-default `--owner` the attribution and publisher-link checks are
+skipped unless `--attribution` / `--owner-url` are given, and the copyright
+check looks for `© <year> <owner>`. The checker copy in
+`riboseinc/site-template` carries these flags; copy it into the site.
 
 Run with:
 

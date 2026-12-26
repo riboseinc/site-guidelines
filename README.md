@@ -37,7 +37,8 @@ other way round.
 Not every site that follows these guidelines is a **Ribose network site**.
 [00-site-categories.md](00-site-categories.md) defines four categories —
 **Network**, **Affiliated but secret** (sinocrypt), **Affiliated by customer**
-(OIML SMART), **Affiliated by SDO / community** (Signatif, UnitsML) — and the
+(OIML SMART, which belongs to OIML), **Affiliated by SDO / community**
+(Signatif and UnitsML, both CalConnect projects) — and the
 one rule that overrides everything else here: **the category decides whether a
 site may be listed on ribose.com; the structure never does.** Every category
 follows the full guidelines (IA, UX, content, feeds, conformance). Only the
