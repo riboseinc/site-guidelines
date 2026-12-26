@@ -72,7 +72,11 @@ network baseline against `dist/` or a deployed URL:
   link, GitHub link, theme toggle, mobile nav control, content-licence link.
 - Internal link integrity: every local href resolves.
 
-It runs in CI after every build and before every deploy. It can also be run
+It runs in CI after every build and before every deploy. The 16 checks encode
+the **network** attribution wording; for secret, customer and SDO/community
+sites ([00](00-site-categories.md)) the same routes and chrome are required with
+the owner's attribution and copyright in place of the Ribose line, and with no
+network surface (no registry entry, hub chip, dispatch secret or notify job). It can also be run
 against production:
 
 ```sh

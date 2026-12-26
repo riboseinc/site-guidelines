@@ -170,6 +170,10 @@ astro.config.mjs  package.json  tsconfig.json  .gitignore  README.md
 - `npm run build` — produces `dist/` and the feeds; fails on content errors.
 - `npm run check:conformance` — the network baseline checker (16 checks, see
   [07](07-conformance-checklist.md)).
+- `news-quality-check` — the newsworthiness gate from
+  [09-news-editorial-policy.md](09-news-editorial-policy.md): title rules,
+  length floors, release rate, canonical resolution and duplicates, run on the
+  built site and the emitted feed.
 - Unit tests (vitest or the site's runner) for non-trivial build logic:
   emission scripts (NewsML), content loaders, date/slug formatting — see
   `test/emit-newsml.spec.ts` in the eikogram/eikopixel repositories.

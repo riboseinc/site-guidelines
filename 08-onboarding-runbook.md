@@ -8,7 +8,18 @@ at least a repository with a README.
 Order of work: the site exists before the wire entry, and the wire entry
 exists before the hub import. Every step has a verification command.
 
-## 0. Prerequisites and identity
+## 0. Category, then prerequisites
+
+Decide the site's **category** first ([00](00-site-categories.md)):
+**network**, **affiliated but secret**, **affiliated by customer**, or
+**affiliated by SDO / community**. Everything in this runbook about structure
+(pages, content, UX, feeds, conformance) applies to all four. Steps marked
+**network-only** — the wire registry entry, the portfolio suite, the origin
+chip, the `HUB_DISPATCH_TOKEN` secret and the notify-hub job — are done *only*
+for network sites; for the others they are forbidden, and a secret site must
+additionally carry no Ribose reference anywhere.
+
+## 0b. Prerequisites and identity
 
 Decide, and write down in the PR:
 
@@ -133,7 +144,7 @@ The certificate must be for the custom domain (or cover it); if the
 certificate is `*.github.io` only, wait for provisioning / re-request the
 custom domain in Pages settings.
 
-## 5. Register in the wire and the hub
+## 5. Register in the wire and the hub (network-only)
 
 1. **`riboseinc/wire`** — add to `registries/sites.yaml`:
 
@@ -171,6 +182,10 @@ custom domain in Pages settings.
    ```
 
 ## 6. End-to-end verification
+
+Network sites verify the hub import below; non-network sites stop at step 4 of
+the verification (their own feed, pages and conformance) and must confirm that
+nothing about them appears on ribose.com.
 
 After the site's deploy and the hub's deploy:
 

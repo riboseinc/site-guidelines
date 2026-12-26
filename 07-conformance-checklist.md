@@ -7,7 +7,21 @@ The checklist a site is audited against. It has three parts: the
 [01](01-information-architecture.md)), and the **tier matrix** telling you
 what is required when.
 
+## Category scope
+
+The checklist applies to every category. Items marked **network** are required
+only for Ribose network sites ([00](00-site-categories.md)); for the other
+categories the equivalent is the owner's attribution, copyright and licence in
+the footer, and no network surface at all (no registry entry, no hub chip, no
+dispatch, no Technologies listing). A non-network site that *is* listed anywhere
+on ribose.com fails this checklist.
+
 ## A. Machine-enforced baseline (16 checks)
+
+The 16 checks encode the network wording (Ribose attribution and copyright).
+For non-network sites the same routes and chrome are checked with the owner's
+wording substituted (run the checker with the attribution checks reviewed
+manually, or extend it with the category's strings).
 
 Run with:
 
@@ -92,6 +106,9 @@ current checker — audit them in review (and extend the checker over time).
 
 ### NewsML-G2 / network
 
+The first four rows apply to every category; the registry, chip, dispatch and
+hub rows are **network-only**.
+
 | Check | Level | How to verify |
 | --- | --- | --- |
 | `spoke.yaml` present with `id`, `name`, `base`, `contentDir`, `outDir` (+ `siteId` where the registry id differs) | MUST | repo |
@@ -124,6 +141,16 @@ current checker — audit them in review (and extend the checker over time).
 | No layout shift (CLS ≤ 0.1) / LCP ≤ 2.5 s on a typical page | SHOULD | Lighthouse |
 | Works with JavaScript disabled for reading content | MUST | browser |
 | No analytics/tracking scripts/embeds | MUST | view-source / network |
+
+### Newsworthiness (every category)
+
+| Check | Level | How to verify |
+| --- | --- | --- |
+| Every post is one of the categories and meets the length floor in [09](09-news-editorial-policy.md) | MUST | `news-quality-check` report |
+| No version-only or plumbing titles; no "welcome"/"goes live" posts | MUST | `news-quality-check` |
+| Release trains consolidated into digest posts; per-version detail in the changelog | MUST | review |
+| Every feed canonical resolves without a redirect; no withdrawn items listed | MUST | `news-quality-check` + link check |
+| No duplicate or near-duplicate titles | MUST | `news-quality-check` |
 
 ## C. Tier matrix
 

@@ -1,10 +1,18 @@
 # 05 — NewsML-G2 and the news network
 
-Every Ribose product site is a **spoke** in the Ribose news network: it
-publishes its own news as static NewsML-G2 files, is registered in the shared
-wire registry, and notifies the hub (`www.ribose.com`) when it publishes. The
-hub imports the site's items into the network newsroom with a canonical link
-back to the site and an origin chip for the spoke.
+Every site publishes its own news as static NewsML-G2 files on its own origin.
+For **network** sites ([00](00-site-categories.md)) the site is additionally a
+**spoke** in the Ribose news network: it is registered in the shared wire
+registry and notifies the hub (`www.ribose.com`) when it publishes; the hub
+imports its items into the network newsroom with a canonical link back to the
+site and an origin chip for the spoke.
+
+**Scope by category:** the published tree, emission, validation and lifecycle
+rules apply to every category. The wire registry entry, the hub import, the
+origin chip and the notify-hub dispatch are **network-only** — a secret,
+customer or SDO/community site never registers, never dispatches to the Ribose
+hub, and never appears in the hub's newsroom. The checklist at the end marks
+which steps are network-only.
 
 The normative publishing contract is
 `riboseinc/www.ribose.com/TODO.import-network/03-spoke-contract.md`; this
@@ -123,7 +131,7 @@ Either way:
 - **Content licence/rights per item**: state the site's CC BY 4.0 content
   licence (or item rights) in the article metadata if the emitter supports it.
 
-## Registration in the wire registry (MUST)
+## Registration in the wire registry (MUST — network category only)
 
 The shared registry is `riboseinc/wire` → `registries/sites.yaml`, consumed
 by the hub as `@riboseinc/wire/sites`. Register each new site there:
@@ -168,7 +176,7 @@ by the hub as `@riboseinc/wire/sites`. Register each new site there:
   down only with a warning; feed uptime matters (the site is static; the feed
   ships with the site).
 
-## Notify the hub on publish (MUST)
+## Notify the hub on publish (MUST — network category only)
 
 Each spoke's deploy workflow has a `notify-hub` job that runs after a
 successful deploy and POSTs a `repository_dispatch` to the hub:
@@ -245,6 +253,8 @@ Spokes do not mirror these; spokes publish their **own** feed at
 links are shown as icon + name only.
 
 ## Checklist for a new spoke
+
+Steps 5–9 are network-only; every category does steps 1–4.
 
 1. `spoke.yaml` exists with `id`, `name`, `base`, `contentDir`, `outDir`
    (and `siteId` if the registry id differs).

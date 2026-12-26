@@ -116,8 +116,12 @@ MUST contain:
 4. **Name and logo** — what the name means and what the mark represents (this
    is a Ribose convention; see `metanorma.org/about/` and the moxml About
    page for the standard of depth).
-5. **Who builds it** — "developed by Ribose Inc." with a link to
-   `<https://www.ribose.com>`, and the open-source community if applicable.
+5. **Who builds it** — per category: network sites say "developed by Ribose
+   Inc." with a link to <https://www.ribose.com> and name the open-source
+   community if applicable; customer sites name the customer as the operator
+   and Ribose only as the agreement allows; SDO/community sites name the SDO
+   or community and may list Ribose as a contributor; secret sites name only
+   their own owner and never mention Ribose.
 6. **Licence** — the software licence(s) and where they are declared; the site
    content licence for prose (CC BY 4.0).
 7. **Where to find the code** — the GitHub organisation/repo links.
@@ -216,23 +220,38 @@ the content requirements and forbidden template remnants.
 
 ### Footer
 
-The footer is the network's shared chrome. It MUST contain, on every page:
+The footer is the shared chrome. It MUST contain, on every page:
 
-1. **Ribose attribution** — the phrase **"An open source project of Ribose"**
-   with a link to <https://www.ribose.com>.
-2. **Copyright** — `© {current year} Ribose` (e.g. "© 2026 Ribose · example.org
-   · An open source project of Ribose" or "Copyright © 2026 Ribose Group Inc.
-   All rights reserved.").
-3. **Content licence link** — a link to the CC BY 4.0 licence
-   (<https://creativecommons.org/licenses/by/4.0/>), described in the text.
+1. **Attribution** — per the site's category
+   ([00](00-site-categories.md)):
+   - **Network**: the phrase **"An open source project of Ribose"** with a
+     link to <https://www.ribose.com>.
+   - **Affiliated by customer**: the customer's name (e.g. "An OIML SMART
+     program site"); "maintained by Ribose" only where the customer agreement
+     allows.
+   - **Affiliated by SDO / community**: the project/community (e.g. "A
+     CalConnect community project"); Ribose may be named as a contributor,
+     never as owner.
+   - **Affiliated but secret**: the site's own identity only. **Never** the
+     word "Ribose", a ribose.com link, or a Ribose mark anywhere on the site.
+2. **Copyright** — `© {current year} {owner}`: Ribose Group Inc. for network
+   sites (e.g. "© 2026 Ribose · example.org · An open source project of
+   Ribose" or "Copyright © 2026 Ribose Group Inc. All rights reserved."); the
+   customer, the SDO/community, or the site's own owner for the other
+   categories.
+3. **Content licence link** — a link to the licence the site's content is
+   published under (CC BY 4.0 for network sites,
+   <https://creativecommons.org/licenses/by/4.0/>), described in the text.
 4. **Legal links** — `/privacy/` and `/terms/` (or the equivalent labels
    "Privacy Policy", "Terms of Service").
-5. **GitHub link** — to the organisation or repository (header or footer).
-6. **Site identity** — the product name, mark, and one-line tagline.
+5. **GitHub link** — to the organisation or repository that owns the site
+   (header or footer).
+6. **Site identity** — the site's name, mark, and one-line tagline.
 
-SHOULD contain: link columns grouped by area (e.g. Product, Documentation,
-Community, Resources — as in RNP and Metanorma), the site's RSS link, and a
-link to the umbrella company.
+The machine conformance check looks for the network wording ("An open source
+project of Ribose", "© year Ribose") and is run in full only for network sites;
+for the other categories the owner's equivalent attribution and copyright are
+required by review (see [07](07-conformance-checklist.md)).
 
 ### Internal linking
 
