@@ -2,6 +2,18 @@
 
 What the words on a Ribose product site say, and how they are written.
 
+## The Ribose human style
+
+Two worked guides derived from Ribose's own hand-written posts are the
+writing reference for news and press releases:
+
+- [Ribose human style: feature articles, introductions and release announcements](https://github.com/riboseinc/branding/blob/main/style/feature-articles.md)
+  — the templates, voice, evidence and length rules for feature, introduction
+  and release posts, with the A1–A18 checklist.
+- [Ribose human style: press releases](https://github.com/riboseinc/branding/blob/main/style/press-release.md)
+  — the English, zh-Hant and zh-Hans press-release structure, boilerplate and
+  terminology.
+
 ## Voice and tone
 
 - **Factual, direct, confident.** Say what the product does and what it does
