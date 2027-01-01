@@ -4,6 +4,8 @@ The news index is not a log. It is the project's public record of things worth a
 
 This policy applies to every category in [00-site-categories.md](00-site-categories.md) on the site's own news index; the hub republishes network posts, so a weak post on a spoke is a weak post on ribose.com.
 
+The writing standard this policy is judged against is the Ribose human style: [feature articles, introductions and release announcements](https://github.com/riboseinc/branding/blob/main/style/feature-articles.md) and [press releases](https://github.com/riboseinc/branding/blob/main/style/press-release.md).
+
 ## The rule
 
 **One post, one newsworthy thing, told in full.**
